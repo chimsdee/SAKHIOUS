@@ -1,0 +1,3446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAKHIOUS - Empowering Brands, Elevating Influence</title>
+  <meta name="description"
+    content="AI-powered influencer marketing platform. Connect with creators, generate campaigns, and grow your brand.">
+  <meta property="og:title" content="SAKHIOUS - AI-Powered Influencer Marketing">
+  <meta property="og:description" content="Empowering brands with data-driven influencer campaigns.">
+  <meta property="og:type" content="website">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    /* ============================================
+   CSS RESET & PERFORMANCE ENHANCEMENTS
+============================================ */
+    :root {
+      --primary-color: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-light: #14b8a6;
+      --secondary-color: #115e59;
+      --dark-bg: #0f172a;
+      --light-bg: #f8fafc;
+      --text-dark: #0f172a;
+      --text-light: #64748b;
+      --text-white: #ffffff;
+      --glass-bg: rgba(255, 255, 255, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --shadow-medium: 0 10px 20px rgba(0, 0, 0, 0.15);
+      --shadow-heavy: 0 20px 40px rgba(0, 0, 0, 0.2);
+      --shadow-glow: 0 0 40px rgba(13, 148, 136, 0.3);
+    }
+
+    /* Reduced motion support */
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--text-dark);
+      overflow-x: hidden;
+      background: var(--light-bg);
+      scroll-behavior: smooth;
+    }
+
+    /* Skip to content for accessibility */
+    .skip-to-content {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 9999;
+      padding: 1rem;
+      background: var(--primary-color);
+      color: var(--text-white);
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 0 0 6px 0;
+    }
+
+    .skip-to-content:focus {
+      left: 0;
+    }
+
+    /* ============================================
+   COOKIE PREFERENCES (REAL FUNCTIONALITY)
+============================================ */
+    .cookie-preferences {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 23, 42, 0.98);
+      backdrop-filter: blur(20px);
+      padding: 1.5rem 2rem;
+      color: var(--text-white);
+      z-index: 1000;
+      transform: translateY(100%);
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      border-top: 2px solid var(--primary-color);
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .cookie-preferences.show {
+      transform: translateY(0);
+    }
+
+    .cookie-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .cookie-text h3 {
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .cookie-text p {
+      color: #94a3b8;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      max-width: 600px;
+    }
+
+    .cookie-text a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .cookie-text a:hover {
+      text-decoration: underline;
+    }
+
+    .cookie-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+
+    .cookie-btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      min-width: 100px;
+    }
+
+    .cookie-btn.accept {
+      background: var(--primary-color);
+      color: var(--text-white);
+    }
+
+    .cookie-btn.accept:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+    }
+
+    .cookie-btn.decline {
+      background: transparent;
+      color: #94a3b8;
+      border: 1px solid #334155;
+    }
+
+    .cookie-btn.decline:hover {
+      background: #334155;
+      color: var(--text-white);
+    }
+
+    /* ============================================
+   NAVIGATION - ENHANCED WITH 3D EFFECTS
+============================================ */
+    nav {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-light);
+      position: fixed;
+      top: 20px;
+      /* Initial position with some space from top */
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+      width: 75%;
+      border-radius: 20px;
+      /* Oval shape */
+      padding: 10px;
+      /* Less padding for oval */
+      border: 1px solid rgba(13, 148, 136, 0.2);
+    }
+
+    /* When scrolled - flat navbar */
+    nav.scrolled {
+      top: 0;
+      left: 0;
+      transform: none;
+      width: 100%;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+      padding: 1rem 2rem;
+      box-shadow: 0 4px 20px rgba(13, 148, 137, 0.356);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--text-dark);
+      letter-spacing: 1px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+
+    nav.scrolled .logo {
+      font-size: 1.3rem;
+      /* Slightly smaller when scrolled */
+    }
+
+    .logo:hover {
+      color: var(--primary-color);
+      transform: scale(1.05);
+    }
+
+    .logo::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary-color), transparent);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    /* Nav links font size changes on scroll */
+    nav:not(.scrolled) .nav-links a {
+      font-size: 0.95rem;
+      /* Slightly smaller in oval state */
+    }
+
+    nav.scrolled .nav-links a {
+      font-size: 1rem;
+      /* Normal size when scrolled */
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-light);
+      font-weight: 500;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary-color);
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary-color);
+      transform: translateY(-2px);
+    }
+
+    /* Button size changes on scroll */
+    nav:not(.scrolled) .btn {
+      padding: 0.5rem 1.2rem;
+      /* Smaller button in oval state */
+      font-size: 0.9rem;
+    }
+
+    nav.scrolled .btn {
+      padding: 0.75rem 1.5rem;
+      /* Normal size when scrolled */
+      font-size: 1rem;
+    }
+
+    /* ============================================
+   BUTTON SYSTEM - ENHANCED WITH DEPTH
+============================================ */
+    .btn {
+      position: relative;
+      background: var(--primary-color);
+      color: var(--text-white);
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.2);
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(13, 148, 136, 0.3);
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn:active {
+      transform: translateY(-1px);
+    }
+
+    /* Focus states for accessibility */
+    .btn:focus-visible,
+    .nav-links a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    /* High contrast support */
+    @media (prefers-contrast: high) {
+      .btn {
+        border: 2px solid currentColor;
+      }
+    }
+
+    /* ============================================
+   HERO SECTION - CLEAR TEXT, NO MOUSE FOLLOW
+============================================ */
+    .hero {
+      background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 50%, #14b8a6 100%);
+      padding: 3rem 2rem;
+      position: relative;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 100px;
+      /* Add this to give space for nav */
+    }
+
+    .hero-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 3;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: bold;
+      color: var(--text-white);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      animation: fadeInUp 1s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-content .tagline {
+      font-size: 1.3rem;
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+      animation: fadeInUp 1s ease 0.2s both;
+    }
+
+    .hero-content p {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 0.8rem;
+      line-height: 1.7;
+      animation: fadeInUp 1s ease 0.4s both;
+    }
+
+    /* ============================================
+   FEATURE ITEMS - CLEAR TEXT
+============================================ */
+    .hero-features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+      animation: fadeInUp 1s ease 0.6s both;
+    }
+
+    .feature-item {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 1.2rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .feature-item:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .feature-item h3 {
+      color: var(--text-white);
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .feature-item p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    /* ============================================
+   CTA BUTTONS
+============================================ */
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      animation: fadeInUp 1s ease 0.8s both;
+    }
+
+    .btn-primary {
+      background: var(--text-white);
+      color: var(--primary-color);
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(255, 255, 255, 0.3);
+      background: var(--text-white);
+      color: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-white);
+      padding: 1rem 2rem;
+      border: 2px solid var(--text-white);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-secondary:hover {
+      background: var(--text-white);
+      color: var(--primary-color);
+      transform: translateY(-3px);
+      border-color: var(--text-white);
+    }
+
+    /* ============================================
+   3D NETWORK BADGE
+============================================ */
+    .network-badge {
+      text-align: right;
+      color: var(--text-white);
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 2.5rem;
+      border-radius: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      animation: fadeInUp 1s ease 1s both;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .network-badge:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .network-badge .number {
+      font-size: 6rem;
+      font-weight: bold;
+      line-height: 1;
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .network-badge .text {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-top: 0.8rem;
+      line-height: 1.4;
+    }
+
+    .network-badge .subtext {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 0.8rem;
+    }
+
+    /* ============================================
+   BRANDS SECTION - SAMPLE LABELS
+============================================ */
+    .brands {
+      background: var(--light-bg);
+      padding: 3rem 2rem;
+    }
+
+    .brand-logos {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-logos span {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #94a3b8;
+      opacity: 0.7;
+      transition: all 0.3s ease;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .brand-logos span.sample {
+      position: relative;
+    }
+
+    .brand-logos span.sample::after {
+      content: 'Sample';
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--primary-color);
+      color: white;
+      font-size: 0.6rem;
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+
+    .brand-logos span:hover {
+      opacity: 1;
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-light);
+    }
+
+    /* ============================================
+   SOLUTIONS - CARDS
+============================================ */
+    .solutions {
+      background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+      padding: 5rem 2rem;
+    }
+
+    .solutions-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .solutions h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      color: var(--text-dark);
+      animation: fadeInUp 1s ease;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: var(--shadow-light);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: var(--shadow-heavy);
+      border-color: rgba(13, 148, 136, 0.3);
+    }
+
+    .card-icon {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 1.5rem;
+      stroke: var(--primary-color);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover .card-icon {
+      transform: scale(1.1);
+      stroke: var(--primary-dark);
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+    }
+
+    .card p {
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .card a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover a {
+      gap: 1rem;
+      color: var(--primary-dark);
+    }
+
+    /* ============================================
+   MARQUEE SECTION
+============================================ */
+    .marquee-section {
+      background: linear-gradient(to bottom, rgba(17, 94, 89, 1) 0%, rgba(17, 94, 89, 0.95) 20%, rgba(17, 94, 89, 0.8) 100%);
+      padding: 4rem 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .marquee-section h2 {
+      text-align: center;
+      color: var(--text-white);
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      animation: fadeInUp 1s ease;
+    }
+
+    .marquee-wrapper {
+      position: relative;
+      overflow: hidden;
+      padding: 1rem 0;
+    }
+
+    .marquee-container {
+      display: flex;
+      gap: 2rem;
+      animation: scrollLeft 30s linear infinite;
+    }
+
+    @keyframes scrollLeft {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .marquee-content {
+      display: flex;
+      gap: 2rem;
+      flex-shrink: 0;
+    }
+
+    .marquee-item {
+      flex-shrink: 0;
+      width: 350px;
+      height: 450px;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: var(--shadow-heavy);
+    }
+
+    .marquee-item:hover {
+      transform: scale(1.05);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .marquee-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .marquee-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .marquee-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .sample-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--primary-color);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 2;
+    }
+
+    .influencer-info {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem;
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .marquee-item:hover .influencer-info {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .influencer-name {
+      color: var(--text-white);
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .influencer-role {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .influencer-handle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      color: var(--text-white);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .influencer-handle:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.05);
+    }
+
+    .instagram-icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* ============================================
+   AI SECTION
+============================================ */
+    .ai-scope {
+      background: var(--dark-bg);
+      padding: 5rem 2rem;
+      color: var(--text-white);
+    }
+
+    .ai-container {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .ai-container h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      animation: fadeInUp 1s ease;
+    }
+
+    .ai-container>p {
+      color: #94a3b8;
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+      animation: fadeInUp 1s ease 0.2s both;
+    }
+
+    .ai-description {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      padding: 1.5rem;
+      border-radius: 16px;
+      margin-bottom: 2rem;
+      text-align: left;
+      animation: fadeInUp 1s ease 0.4s both;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .ai-description:hover {
+      border-color: rgba(13, 148, 136, 0.3);
+    }
+
+    .ai-description h3 {
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .ai-description p {
+      color: #94a3b8;
+      line-height: 1.8;
+      margin-bottom: 0.8rem;
+    }
+
+    .ai-description ul {
+      color: #94a3b8;
+      margin-left: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .ai-description li {
+      margin-bottom: 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .ai-description li:hover {
+      color: var(--text-white);
+      transform: translateX(5px);
+    }
+
+    .ai-input-box {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(20px);
+      border: 2px solid var(--primary-color);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      animation: fadeInUp 1s ease 0.6s both;
+      transition: all 0.3s ease;
+    }
+
+    .ai-input-box:hover {
+      border-color: var(--primary-light);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .ai-input-box textarea {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text-white);
+      border: none;
+      padding: 1rem;
+      border-radius: 12px;
+      min-height: 120px;
+      resize: vertical;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .ai-input-box textarea:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.3);
+    }
+
+    .ai-controls {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .ai-btn {
+      position: relative;
+      background: var(--primary-color);
+      color: var(--text-white);
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      flex: 1;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 50px;
+      overflow: hidden;
+    }
+
+    .ai-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .ai-btn:hover:not(:disabled) {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(13, 148, 136, 0.4);
+    }
+
+    .ai-btn:hover:not(:disabled)::before {
+      left: 100%;
+    }
+
+    .ai-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .ai-btn.download-btn {
+      background: rgba(30, 41, 59, 0.8);
+      border: 2px solid var(--primary-color);
+      display: none;
+    }
+
+    .ai-btn.download-btn.show {
+      display: flex;
+      animation: slideInUp 0.5s ease;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .ai-output {
+      background: rgba(30, 41, 59, 0.8);
+      backdrop-filter: blur(20px);
+      border: 2px solid var(--primary-color);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-top: 2rem;
+      text-align: left;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .ai-output.show {
+      opacity: 1;
+      transform: translateY(0);
+      border-color: var(--primary-light);
+    }
+
+    .ai-output h3 {
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .ai-output p,
+    .ai-output ul,
+    .ai-output ol {
+      color: #94a3b8;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+      animation: fadeInUp 0.5s ease;
+    }
+
+    .ai-output li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* ============================================
+   CONTACT FORM
+============================================ */
+    .contact {
+      background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+      padding: 5rem 2rem;
+    }
+
+    .contact-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .contact h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+      animation: fadeInUp 1s ease;
+    }
+
+    .contact-subtitle {
+      text-align: center;
+      color: var(--text-light);
+      margin-bottom: 3rem;
+      font-size: 1.1rem;
+      animation: fadeInUp 1s ease 0.2s both;
+    }
+
+    .contact-form {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      padding: 3rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow-medium);
+      animation: fadeInUp 1s ease 0.4s both;
+      transition: all 0.3s ease;
+    }
+
+    .contact-form:hover {
+      box-shadow: var(--shadow-heavy);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      margin-bottom: 0.5rem;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 0.75rem;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .form-group input:hover,
+    .form-group textarea:hover,
+    .form-group select:hover {
+      border-color: var(--primary-color);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      position: relative;
+      background: var(--primary-color);
+      color: var(--text-white);
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      width: 100%;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+      margin-top: 1rem;
+    }
+
+    .submit-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(13, 148, 136, 0.3);
+    }
+
+    .submit-btn:hover::before {
+      left: 100%;
+    }
+
+    /* ============================================
+   FOOTER
+============================================ */
+    footer {
+      background: var(--dark-bg);
+      color: var(--text-white);
+      padding: 3rem 2rem;
+    }
+
+    .footer-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .footer-brand h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .footer-brand h3:hover {
+      color: var(--primary-color);
+      transform: translateX(5px);
+    }
+
+    .footer-brand p {
+      color: #94a3b8;
+      margin-bottom: 0.5rem;
+      transition: color 0.3s ease;
+    }
+
+    .footer-brand p:hover {
+      color: var(--text-white);
+      transform: translateX(2px);
+    }
+
+    .social-icon {
+      margin-top: 1rem;
+      width: 24px;
+      height: 24px;
+      fill: var(--text-white);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .social-icon:hover {
+      fill: var(--primary-color);
+      transform: scale(1.2) rotate(10deg);
+    }
+
+    .footer-links h4 {
+      margin-bottom: 1rem;
+      color: var(--primary-color);
+      transition: all 0.3s ease;
+    }
+
+    .footer-links h4:hover {
+      transform: translateX(5px);
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: #94a3b8;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 0.5rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-color);
+      transform: translateX(5px);
+    }
+
+    .subscribe-form {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .subscribe-form input {
+      flex: 1;
+      padding: 0.75rem;
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid #334155;
+      border-radius: 6px;
+      color: var(--text-white);
+      transition: all 0.3s ease;
+    }
+
+    .subscribe-form input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.2);
+    }
+
+    .subscribe-form input::placeholder {
+      color: #64748b;
+    }
+
+    .subscribe-form button {
+      padding: 0.75rem 1.5rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .subscribe-form button:hover {
+      transform: scale(1.05);
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid #334155;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    /* ============================================
+   NOTIFICATIONS & LOADING STATES
+============================================ */
+    .save-indicator {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary-color);
+      color: var(--text-white);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      z-index: 1000;
+      animation: slideInUp 0.3s ease;
+      box-shadow: var(--shadow-light);
+    }
+
+    .offline-notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+      color: #dc2626;
+      padding: 1rem;
+      border-radius: 8px;
+      z-index: 9999;
+      max-width: 300px;
+      animation: slideInRight 0.3s ease;
+      box-shadow: var(--shadow-light);
+    }
+
+    .error-boundary {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+      color: #dc2626;
+      padding: 1rem;
+      border-radius: 8px;
+      z-index: 9999;
+      max-width: 300px;
+      animation: slideInRight 0.3s ease;
+      box-shadow: var(--shadow-light);
+    }
+
+    .smart-loader {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .pulse {
+      width: 20px;
+      height: 20px;
+      background: var(--primary-color);
+      border-radius: 50%;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(0.8);
+        opacity: 0.5;
+      }
+
+      50% {
+        transform: scale(1.2);
+        opacity: 1;
+      }
+    }
+
+    .ai-thinking {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .typing-indicator {
+      display: flex;
+      gap: 4px;
+    }
+
+    .typing-indicator span {
+      width: 8px;
+      height: 8px;
+      background: var(--primary-color);
+      border-radius: 50%;
+      animation: typing 1.4s infinite;
+    }
+
+    .typing-indicator span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .typing-indicator span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes typing {
+
+      0%,
+      100% {
+        transform: translateY(0);
+        opacity: 0.4;
+      }
+
+      50% {
+        transform: translateY(-10px);
+        opacity: 1;
+      }
+    }
+
+    /* ============================================
+   RESPONSIVE DESIGN
+============================================ */
+    @media (max-width: 1024px) {
+      .hero {
+        height: auto;
+        min-height: 100vh;
+      }
+
+      .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-content h1 {
+        font-size: 2.8rem;
+      }
+
+      .hero-features {
+        grid-template-columns: 1fr;
+      }
+
+      .network-badge {
+        text-align: center;
+        margin-top: 2rem;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-container {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ai-controls {
+        flex-direction: column;
+      }
+
+      .marquee-item {
+        width: 300px;
+        height: 400px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero-content .tagline {
+        font-size: 1.1rem;
+      }
+
+      .network-badge .number {
+        font-size: 5rem;
+      }
+
+      .hero-cta {
+        flex-direction: column;
+      }
+
+      .solutions h2,
+      .ai-container h2,
+      .contact h2 {
+        font-size: 2rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .nav-container {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .marquee-item {
+        width: 280px;
+        height: 380px;
+      }
+
+      .cookie-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+
+      .cookie-buttons {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .contact-form {
+        padding: 2rem;
+      }
+    }
+
+    @media (hover: none) {
+
+      .feature-item:hover,
+      .card:hover,
+      .marquee-item:hover,
+      .btn:hover {
+        transform: none !important;
+      }
+
+      .feature-item:active,
+      .card:active,
+      .marquee-item:active {
+        transform: scale(0.98) !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Cookie Preferences (Real Functionality) -->
+  <div class="cookie-preferences" id="cookiePreferences">
+    <div class="cookie-content">
+      <div class="cookie-text">
+        <h3>🍪 Experience Preferences</h3>
+        <p>Choose your experience preferences. Essential features work regardless. Analytics help us improve.</p>
+      </div>
+      <div class="cookie-buttons">
+        <button class="cookie-btn decline" onclick="CookieManager.decline()">Essential Only</button>
+        <button class="cookie-btn accept" onclick="CookieManager.accept()">Enhanced Experience</button>
+      </div>
+    </div>
+  </div>
+
+  <nav>
+    <div class="nav-container">
+      <div class="logo">SAKHIOUS</div>
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#solutions">Services</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+      <button class="btn" onclick="scrollToContact()">Get Started</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="depth-layer-1"></div>
+      <div class="depth-layer-2"></div>
+
+      <div class="hero-container">
+        <div class="hero-content">
+          <h1>EMPOWERING BRANDS. ELEVATING INFLUENCE.</h1>
+          <p class="tagline">The bridge between brands and creators for impactful campaigns.</p>
+          <p>At SAKHIOUS, we don't just connect brands with influencers—we craft strategic partnerships that drive real
+            results. Our data-driven approach combines creative excellence with measurable outcomes.</p>
+
+          <div class="hero-features">
+            <div class="feature-item" data-tilt>
+              <h3>🎯 Strategic Planning</h3>
+              <p>Custom roadmaps tailored to your brand's unique goals</p>
+            </div>
+            <div class="feature-item" data-tilt>
+              <h3>📊 Data-Driven Results</h3>
+              <p>Real-time analytics and transparent reporting</p>
+            </div>
+            <div class="feature-item" data-tilt>
+              <h3>🌟 Premium Network</h3>
+              <p>Access to verified, top-tier creators</p>
+            </div>
+            <div class="feature-item" data-tilt>
+              <h3>💡 Creative Excellence</h3>
+              <p>Award-winning content that drives engagement</p>
+            </div>
+          </div>
+
+          <div class="hero-cta">
+            <button class="btn-primary" onclick="scrollToContact()">Start Your Campaign</button>
+            <button class="btn-secondary" onclick="UIManager.scrollToSection('#solutions')">Explore Services</button>
+          </div>
+        </div>
+        <div class="network-badge" data-tilt>
+          <div class="number">25+</div>
+          <div class="text">Sample Creators<br>Network</div>
+          <p class="subtext">Demo network showing platform capability</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="brands">
+      <div class="brand-logos">
+        <span>Brand Partner 1</span>
+        <span class="sample">Sample Brand A</span>
+        <span>Brand Partner 2</span>
+        <span>●</span>
+        <span class="sample">Sample Brand B</span>
+        <span>Brand Partner 3</span>
+      </div>
+    </section>
+
+    <section class="solutions" id="solutions">
+      <div class="solutions-container">
+        <h2>Tailored Solutions for Growth.</h2>
+        <div class="cards-grid">
+          <div class="card" data-tilt>
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M12 1v6m0 6v6m9-9h-6m-6 0H3"></path>
+              <circle cx="18.5" cy="5.5" r="1.5"></circle>
+              <circle cx="18.5" cy="18.5" r="1.5"></circle>
+              <circle cx="5.5" cy="5.5" r="1.5"></circle>
+              <circle cx="5.5" cy="18.5" r="1.5"></circle>
+            </svg>
+            <h3>Strategy</h3>
+            <p>Crafting unique, data-driven marketing roadmaps.</p>
+            <a href="#" onclick="UIManager.scrollToSection('#contact')">Learn More →</a>
+          </div>
+          <div class="card" data-tilt>
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"></path>
+              <circle cx="16" cy="11" r="3"></circle>
+              <circle cx="20" cy="7" r="2"></circle>
+            </svg>
+            <h3>Influencers</h3>
+            <p>Connecting your brand with vetted top-tier creators.</p>
+            <a href="#" onclick="UIManager.scrollToSection('#contact')">Learn More →</a>
+          </div>
+          <div class="card" data-tilt>
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="20" x2="12" y2="10"></line>
+              <line x1="18" y1="20" x2="18" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="16"></line>
+            </svg>
+            <h3>Analytics</h3>
+            <p>Measuring success with transparent reporting.</p>
+            <a href="#" onclick="UIManager.scrollToSection('#contact')">Learn More →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee-section">
+      <h2>Sample Creator Network</h2>
+      <div class="marquee-wrapper">
+        <div class="marquee-container">
+          <div class="marquee-content">
+            <div class="marquee-item" data-tilt>
+              <div class="sample-badge">Sample</div>
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=600&fit=crop"
+                alt="Sample Lifestyle Creator">
+              <div class="influencer-info">
+                <div class="influencer-name">Sample Creator</div>
+                <div class="influencer-role">Lifestyle Content</div>
+                <a href="#" class="influencer-handle">
+                  <svg class="instagram-icon" viewBox="0 0 24 24" fill="white">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <circle cx="17.5" cy="6.5" r="1.5"></circle>
+                  </svg>
+                  @samplecreator
+                </a>
+              </div>
+            </div>
+            <div class="marquee-item" data-tilt>
+              <div class="sample-badge">Sample</div>
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=600&fit=crop"
+                alt="Sample Tech Creator">
+              <div class="influencer-info">
+                <div class="influencer-name">Sample Creator</div>
+                <div class="influencer-role">Tech Content</div>
+                <a href="#" class="influencer-handle">
+                  <svg class="instagram-icon" viewBox="0 0 24 24" fill="white">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <circle cx="17.5" cy="6.5" r="1.5"></circle>
+                  </svg>
+                  @samplecreator
+                </a>
+              </div>
+            </div>
+            <div class="marquee-item" data-tilt>
+              <div class="sample-badge">Sample</div>
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=600&fit=crop"
+                alt="Sample Fashion Creator">
+              <div class="influencer-info">
+                <div class="influencer-name">Sample Creator</div>
+                <div class="influencer-role">Fashion Content</div>
+                <a href="#" class="influencer-handle">
+                  <svg class="instagram-icon" viewBox="0 0 24 24" fill="white">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <circle cx="17.5" cy="6.5" r="1.5"></circle>
+                  </svg>
+                  @samplecreator
+                </a>
+              </div>
+            </div>
+            <div class="marquee-item" data-tilt>
+              <div class="sample-badge">Sample</div>
+              <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400&h=600&fit=crop"
+                alt="Sample Fitness Creator">
+              <div class="influencer-info">
+                <div class="influencer-name">Sample Creator</div>
+                <div class="influencer-role">Fitness Content</div>
+                <a href="#" class="influencer-handle">
+                  <svg class="instagram-icon" viewBox="0 0 24 24" fill="white">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <circle cx="17.5" cy="6.5" r="1.5"></circle>
+                  </svg>
+                  @samplecreator
+                </a>
+              </div>
+            </div>
+            <div class="marquee-item" data-tilt>
+              <div class="sample-badge">Sample</div>
+              <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&h=600&fit=crop"
+                alt="Sample Beauty Creator">
+              <div class="influencer-info">
+                <div class="influencer-name">Sample Creator</div>
+                <div class="influencer-role">Beauty Content</div>
+                <a href="#" class="influencer-handle">
+                  <svg class="instagram-icon" viewBox="0 0 24 24" fill="white">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <circle cx="17.5" cy="6.5" r="1.5"></circle>
+                  </svg>
+                  @samplecreator
+                </a>
+              </div>
+            </div>
+            <div class="marquee-item" data-tilt>
+              <div class="sample-badge">Sample</div>
+              <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=600&fit=crop"
+                alt="Sample Travel Creator">
+              <div class="influencer-info">
+                <div class="influencer-name">Sample Creator</div>
+                <div class="influencer-role">Travel Content</div>
+                <a href="#" class="influencer-handle">
+                  <svg class="instagram-icon" viewBox="0 0 24 24" fill="white">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <circle cx="17.5" cy="6.5" r="1.5"></circle>
+                  </svg>
+                  @samplecreator
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="marquee-content">
+            <div class="marquee-item" data-tilt>
+              <div class="sample-badge">Sample</div>
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=600&fit=crop"
+                alt="Sample Lifestyle Creator">
+              <div class="influencer-info">
+                <div class="influencer-name">Sample Creator</div>
+                <div class="influencer-role">Lifestyle Content</div>
+                <a href="#" class="influencer-handle">
+                  <svg class="instagram-icon" viewBox="0 0 24 24" fill="white">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <circle cx="17.5" cy="6.5" r="1.5"></circle>
+                  </svg>
+                  @samplecreator
+                </a>
+              </div>
+            </div>
+            <div class="marquee-item" data-tilt>
+              <div class="sample-badge">Sample</div>
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=600&fit=crop"
+                alt="Sample Tech Creator">
+              <div class="influencer-info">
+                <div class="influencer-name">Sample Creator</div>
+                <div class="influencer-role">Tech Content</div>
+                <a href="#" class="influencer-handle">
+                  <svg class="instagram-icon" viewBox="0 0 24 24" fill="white">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <circle cx="17.5" cy="6.5" r="1.5"></circle>
+                  </svg>
+                  @samplecreator
+                </a>
+              </div>
+            </div>
+            <div class="marquee-item" data-tilt>
+              <div class="sample-badge">Sample</div>
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=600&fit=crop"
+                alt="Sample Fashion Creator">
+              <div class="influencer-info">
+                <div class="influencer-name">Sample Creator</div>
+                <div class="influencer-role">Fashion Content</div>
+                <a href="#" class="influencer-handle">
+                  <svg class="instagram-icon" viewBox="0 0 24 24" fill="white">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <circle cx="17.5" cy="6.5" r="1.5"></circle>
+                  </svg>
+                  @samplecreator
+                </a>
+              </div>
+            </div>
+            <div class="marquee-item" data-tilt>
+              <div class="sample-badge">Sample</div>
+              <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400&h=600&fit=crop"
+                alt="Sample Fitness Creator">
+              <div class="influencer-info">
+                <div class="influencer-name">Sample Creator</div>
+                <div class="influencer-role">Fitness Content</div>
+                <a href="#" class="influencer-handle">
+                  <svg class="instagram-icon" viewBox="0 0 24 24" fill="white">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <circle cx="17.5" cy="6.5" r="1.5"></circle>
+                  </svg>
+                  @samplecreator
+                </a>
+              </div>
+            </div>
+            <div class="marquee-item" data-tilt>
+              <div class="sample-badge">Sample</div>
+              <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&h=600&fit=crop"
+                alt="Sample Beauty Creator">
+              <div class="influencer-info">
+                <div class="influencer-name">Sample Creator</div>
+                <div class="influencer-role">Beauty Content</div>
+                <a href="#" class="influencer-handle">
+                  <svg class="instagram-icon" viewBox="0 0 24 24" fill="white">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <circle cx="17.5" cy="6.5" r="1.5"></circle>
+                  </svg>
+                  @samplecreator
+                </a>
+              </div>
+            </div>
+            <div class="marquee-item" data-tilt>
+              <div class="sample-badge">Sample</div>
+              <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=600&fit=crop"
+                alt="Sample Travel Creator">
+              <div class="influencer-info">
+                <div class="influencer-name">Sample Creator</div>
+                <div class="influencer-role">Travel Content</div>
+                <a href="#" class="influencer-handle">
+                  <svg class="instagram-icon" viewBox="0 0 24 24" fill="white">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <circle cx="17.5" cy="6.5" r="1.5"></circle>
+                  </svg>
+                  @samplecreator
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ai-scope" id="about">
+      <div class="ai-container">
+        <h2>AI Campaign Assistant</h2>
+        <p>Powered by enhanced simulation to create intelligent, customized campaign briefs</p>
+
+        <div class="ai-description">
+          <h3>How It Works:</h3>
+          <p>Our AI assistant analyzes your campaign description using advanced algorithms to generate:</p>
+          <ul>
+            <li><strong>Smart Audience Analysis</strong> - Identifies target demographics and psychographics</li>
+            <li><strong>Platform Recommendations</strong> - Suggests best social media platforms for your campaign</li>
+            <li><strong>Content Strategy</strong> - Creates tailored content calendars and formats</li>
+            <li><strong>Creator Matching</strong> - Recommends ideal creator types and engagement strategies</li>
+            <li><strong>ROI Projections</strong> - Provides realistic budget estimates and success metrics</li>
+          </ul>
+          <p><strong>Enhanced Simulation:</strong> Each brief is uniquely generated based on your specific input.</p>
+        </div>
+
+        <div class="ai-input-box">
+          <textarea id="projectScope"
+            placeholder="Describe your campaign in detail... Example: We're launching a new line of sustainable activewear targeting health-conscious millennials. We want to create buzz through authentic creator partnerships. Budget: $15,000-$25,000. Timeline: 3 months."></textarea>
+        </div>
+
+        <div class="ai-controls">
+          <button class="ai-btn" onclick="AIAssistant.generateBrief()" id="generateBtn">
+            <span>🤖</span> Generate Campaign Brief
+          </button>
+          <button class="ai-btn download-btn" id="downloadBtn" onclick="AIAssistant.downloadAsPDF()">
+            📥 Download as PDF
+          </button>
+        </div>
+
+        <div class="ai-output" id="aiOutput">
+          <!-- AI Generated content will appear here -->
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-container">
+        <h2>Contact Us</h2>
+        <p class="contact-subtitle">Let's start a conversation about your next campaign</p>
+        <form class="contact-form" onsubmit="FormManager.handleContactSubmit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="firstName">First Name *</label>
+              <input type="text" id="firstName" name="firstName" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name *</label>
+              <input type="text" id="lastName" name="lastName" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone">
+            </div>
+            <div class="form-group">
+              <label for="company">Company Name</label>
+              <input type="text" id="company" name="company">
+            </div>
+            <div class="form-group">
+              <label for="service">Service Interested In *</label>
+              <select id="service" name="service" required>
+                <option value="">Select a service</option>
+                <option value="strategy">Strategy</option>
+                <option value="influencers">Influencers</option>
+                <option value="analytics">Analytics</option>
+                <option value="all">All Services</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label for="message">Message *</label>
+              <textarea id="message" name="message" required placeholder="Tell us about your project..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>SAKHIOUS</h3>
+        <p>hello@sakhious.co.uk</p>
+        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <circle cx="12" cy="12" r="3"></circle>
+          <circle cx="17.5" cy="6.5" r="1.5"></circle>
+        </svg>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#" onclick="UIManager.showComingSoon()">Careers</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Subscribe</h4>
+        <form class="subscribe-form" onsubmit="FormManager.handleSubscribe(event)">
+          <input type="email" placeholder="Email" required>
+          <button class="btn">Submit</button>
+        </form>
+      </div>
+    </div>
+    <div class="copyright">
+      Copyright © <span id="currentYear"></span> SAKHIOUS. All rights reserved
+    </div>
+  </footer>
+
+  <script>
+    // ============================================
+    // MODULE: CONFIGURATION
+    // ============================================
+    const CONFIG = {
+      aiMode: 'real', // ← USE 'demo' FOR STABILITY, 'real' FOR LIVE API
+      demoDelay: 1500,
+      useEnhancedSimulation: true,
+      autoSave: true,
+      enable3DEffects: true
+    };
+
+    // ==================== API KEY ====================
+    // 🔑 PUT YOUR GEMINI API KEY HERE:
+    // Get it from: https://makersuite.google.com/app/apikey
+    const GEMINI_API_KEY = 'AIzaSyDuJxGybeY_Rh3Ca7QD52nTlcuVFHe4aas';
+    // ================================================
+
+    // Initialize JS PDF
+    const { jsPDF } = window.jspdf;
+
+    // ============================================
+    // MODULE: UTILITIES
+    // ============================================
+    const Utils = {
+      debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, wait);
+        };
+      },
+
+      showNotification(message, type = 'info') {
+        const colors = {
+          info: '#0d9488',
+          success: '#10b981',
+          warning: '#f59e0b',
+          error: '#ef4444'
+        };
+
+        const notification = document.createElement('div');
+        notification.style.cssText = `
+          position: fixed;
+          top: 20px;
+          right: 20px;
+          background: ${colors[type]};
+          color: white;
+          padding: 1rem 1.5rem;
+          border-radius: 8px;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+          z-index: 1000;
+          animation: slideInRight 0.3s ease;
+          max-width: 300px;
+          word-wrap: break-word;
+        `;
+
+        notification.textContent = message;
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+          notification.style.animation = 'slideOutRight 0.3s ease';
+          setTimeout(() => notification.remove(), 300);
+        }, 3000);
+      },
+
+      generateCampaignId() {
+        const now = new Date();
+        return 'SAK-' + now.getFullYear() + '-' + Math.random().toString(36).substr(2, 6).toUpperCase();
+      },
+
+      formatTextForPDF(text) {
+        // Clean text for PDF
+        return text
+          .replace(/\*\*(.*?)\*\*/g, '$1') // Remove markdown bold
+          .replace(/\*(.*?)\*/g, '$1')     // Remove italics
+          .replace(/```[\s\S]*?```/g, '')  // Remove code blocks
+          .replace(/`(.*?)`/g, '$1')       // Remove inline code
+          .replace(/\n{3,}/g, '\n\n')      // Max 2 newlines
+          .trim();
+      }
+    };
+
+    // ============================================
+    // MODULE: COOKIE MANAGER
+    // ============================================
+    const CookieManager = {
+      init() {
+        setTimeout(() => {
+          const preferences = document.getElementById('cookiePreferences');
+          const accepted = localStorage.getItem('sakhious_preferences');
+          if (!accepted) preferences.classList.add('show');
+        }, 1000);
+      },
+
+      accept() {
+        localStorage.setItem('sakhious_preferences', 'enhanced');
+        localStorage.setItem('sakhious_preferences_date', new Date().toISOString());
+        document.getElementById('cookiePreferences').classList.remove('show');
+        Utils.showNotification('Enhanced experience enabled!', 'success');
+      },
+
+      decline() {
+        localStorage.setItem('sakhious_preferences', 'essential');
+        document.getElementById('cookiePreferences').classList.remove('show');
+        Utils.showNotification('Using essential features only.', 'info');
+      }
+    };
+
+    // ============================================
+    // MODULE: AI ASSISTANT
+    // ============================================
+    const AIAssistant = {
+      geminiModel: null,
+      apiKeyValid: false,
+      lastRequestTime: 0,
+      requestQueue: [],
+
+      // Rate limiting: 1 request per 3 seconds
+      async rateLimitedRequest(fn) {
+        const now = Date.now();
+        const timeSinceLast = now - this.lastRequestTime;
+        const minDelay = 3000; // 3 seconds between requests
+
+        if (timeSinceLast < minDelay) {
+          const waitTime = minDelay - timeSinceLast;
+          console.log(`⏳ Rate limiting: waiting ${waitTime}ms`);
+          await new Promise(resolve => setTimeout(resolve, waitTime));
+        }
+
+        this.lastRequestTime = Date.now();
+        return fn();
+      },
+
+      async testAndSetupAPI() {
+        // 🔍 Check if API key is properly set
+        if (!GEMINI_API_KEY || GEMINI_API_KEY === 'YOUR_ACTUAL_API_KEY_HERE' || GEMINI_API_KEY.includes('YOUR_')) {
+          console.warn('⚠️ API Key not configured properly');
+          console.warn('Please replace "YOUR_ACTUAL_API_KEY_HERE" with your real Gemini API key');
+          this.apiKeyValid = false;
+          return false;
+        }
+
+        try {
+          console.log('🔧 Testing API key...');
+          const response = await this.rateLimitedRequest(() =>
+            fetch(`https://generativelanguage.googleapis.com/v1/models?key=${GEMINI_API_KEY}`)
+          );
+
+          if (!response.ok) {
+            console.error('❌ API key invalid:', response.status);
+            this.apiKeyValid = false;
+            return false;
+          }
+
+          const data = await response.json();
+          console.log('✅ API Key valid!');
+          this.apiKeyValid = true;
+
+          const availableModels = data.models || [];
+          const geminiModels = availableModels.filter(model =>
+            model.name.includes('models/gemini') &&
+            model.supportedGenerationMethods?.includes('generateContent')
+          );
+
+          if (geminiModels.length === 0) {
+            console.error('❌ No Gemini models found');
+            return false;
+          }
+
+          // Prefer flash models (faster, higher limits)
+          const modelPreferences = [
+            'gemini-1.5-flash-latest',
+            'gemini-1.0-flash-latest',
+            'gemini-1.0-pro-latest',
+            'gemini-1.5-pro-latest'
+          ];
+
+          let selectedModel = null;
+          for (const pref of modelPreferences) {
+            const found = geminiModels.find(m => m.name.includes(pref));
+            if (found) {
+              selectedModel = pref;
+              break;
+            }
+          }
+
+          if (!selectedModel && geminiModels.length > 0) {
+            selectedModel = geminiModels[0].name.split('/').pop();
+          }
+
+          this.geminiModel = selectedModel;
+          console.log(`🎯 Selected model: ${this.geminiModel}`);
+          return true;
+
+        } catch (error) {
+          console.error('❌ API test failed:', error);
+          this.apiKeyValid = false;
+          return false;
+        }
+      },
+
+      async callRealAPI(prompt) {
+        if (!this.apiKeyValid || !this.geminiModel) {
+          throw new Error('API not configured. Using simulation.');
+        }
+
+        // Use safer token limits
+        const isFlashModel = this.geminiModel.includes('flash');
+        const maxTokens = isFlashModel ? 4096 : 3072; // Increased for flash models
+
+        // OPTIMIZED SYSTEM PROMPT - More structured, less verbose
+        const systemPrompt = `You are SAKHIOUS AI Campaign Strategist. Create a comprehensive influencer marketing brief.
+
+STRUCTURE YOUR RESPONSE EXACTLY LIKE THIS:
+
+# 🎯 CAMPAIGN OVERVIEW
+[2-3 paragraph summary of the campaign strategy]
+
+# 👥 TARGET AUDIENCE
+• Demographics: [age, gender, location, income]
+• Psychographics: [interests, values, behaviors]
+• Pain Points: [key problems they face]
+• Platform Preferences: [where they spend time online]
+
+# 📱 PLATFORM STRATEGY
+## Instagram
+• Content Types: [Reels/Carousels/Stories ratio]
+• Posting Schedule: [frequency and timing]
+• Hashtag Strategy: [specific hashtags]
+• Engagement Tactics: [how to boost interaction]
+
+## TikTok
+• Content Types: [video styles and formats]
+• Viral Elements: [trends, sounds, challenges]
+• Posting Schedule: [optimal times]
+• Growth Tactics: [how to increase reach]
+
+## YouTube
+• Content Types: [video formats and lengths]
+• SEO Strategy: [keywords, titles, descriptions]
+• Publishing Schedule: [frequency]
+• Monetization: [how to generate revenue]
+
+# 📅 30-DAY CONTENT CALENDAR (Summary)
+**Week 1 - Awareness:** [key activities]
+**Week 2 - Engagement:** [key activities]
+**Week 3 - Conversion:** [key activities]
+**Week 4 - Retention:** [key activities]
+
+# 👑 INFLUENCER STRATEGY
+• Nano (1k-10k): [number, budget, deliverables]
+• Micro (10k-50k): [number, budget, deliverables]
+• Macro (50k-250k): [number, budget, deliverables]
+• Mega (250k+): [if applicable]
+
+# 💰 BUDGET ALLOCATION
+• Creator Fees: [% of total]
+• Content Production: [% of total]
+• Paid Promotion: [% of total]
+• Tools & Software: [% of total]
+• Contingency: [% of total]
+
+# 📊 SUCCESS METRICS
+• Primary KPIs: [engagement, reach, conversions]
+• Secondary KPIs: [brand mentions, sentiment]
+• ROI Targets: [expected return]
+• Timeline: [when to measure]
+
+# ⚠️ RISK MITIGATION
+• Key Risks: [list 3-5 main risks]
+• Solutions: [how to address each]
+
+# 🚀 IMMEDIATE NEXT STEPS
+• Day 1: [3 specific actions]
+• Week 1: [3 specific actions]
+• Month 1: [3 specific actions]
+
+IMPORTANT: Be specific, actionable, and data-driven. Use bullet points, not long paragraphs.`;
+
+        try {
+          console.log(`🔄 Calling Gemini API: ${this.geminiModel} with ${prompt.length} chars`);
+
+          const response = await this.rateLimitedRequest(() =>
+            fetch(
+              `https://generativelanguage.googleapis.com/v1/models/${this.geminiModel}:generateContent?key=${GEMINI_API_KEY}`,
+              {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  contents: [{
+                    parts: [{
+                      text: `${systemPrompt}\n\nCLIENT REQUEST:\n${prompt}\n\nGenerate the campaign brief now:`
+                    }]
+                  }],
+                  generationConfig: {
+                    temperature: 0.7,
+                    maxOutputTokens: maxTokens,
+                    topP: 0.9,
+                    topK: 40,
+                    stopSequences: ["# END"]
+                  }
+                })
+              }
+            )
+          );
+
+          if (!response.ok) {
+            const errorText = await response.text();
+            console.error('API Error details:', errorText);
+
+            if (response.status === 429) {
+              throw new Error('Rate limit reached. Please wait 60 seconds.');
+            }
+
+            if (response.status === 400) {
+              // Try with even simpler prompt
+              console.log('🔄 Trying simplified prompt...');
+              return await this.callRealAPIFallback(prompt);
+            }
+
+            throw new Error(`API Error ${response.status}: ${errorText.substring(0, 100)}`);
+          }
+
+          const data = await response.json();
+
+          if (!data.candidates?.[0]?.content?.parts?.[0]?.text) {
+            console.error('Invalid API response structure:', data);
+            throw new Error('Invalid API response format');
+          }
+
+          const responseText = data.candidates[0].content.parts[0].text;
+          console.log(`📊 API Response received: ${responseText.length} characters`);
+
+          // Check if response is complete
+          if (responseText.length < 500) {
+            console.warn('⚠️ Response seems too short:', responseText.length, 'chars');
+            throw new Error('Response too short - may be truncated');
+          }
+
+          return responseText;
+
+        } catch (error) {
+          console.error('API call failed:', error);
+          throw error;
+        }
+      },
+
+      async callRealAPIFallback(prompt) {
+        console.log('🔄 Using simplified fallback prompt');
+
+        const simplePrompt = `Create a campaign brief with these sections:
+1. Strategy
+2. Target Audience  
+3. Platform Recommendations
+4. Content Calendar (30 days)
+5. Influencer Recommendations
+6. Budget Allocation
+7. Success Metrics
+8. Timeline
+
+Be concise but complete. Use bullet points.`;
+
+        const response = await this.rateLimitedRequest(() =>
+          fetch(
+            `https://generativelanguage.googleapis.com/v1/models/${this.geminiModel}:generateContent?key=${GEMINI_API_KEY}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{
+                  parts: [{ text: `${simplePrompt}\n\n${prompt}` }]
+                }],
+                generationConfig: {
+                  temperature: 0.7,
+                  maxOutputTokens: 2048, // Conservative limit
+                  topP: 0.9
+                }
+              })
+            }
+          )
+        );
+
+        if (!response.ok) {
+          throw new Error(`Fallback also failed: ${response.status}`);
+        }
+
+        const data = await response.json();
+        return data.candidates?.[0]?.content?.parts?.[0]?.text || 'Response unavailable. Please try again.';
+      },
+
+      async generateEnhancedSimulation(prompt) {
+        const now = new Date();
+        const campaignId = Utils.generateCampaignId();
+
+        return `
+🎯 SAKHIOUS AI CAMPAIGN BRIEF
+Generated: ${now.toLocaleDateString('en-GB', {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        })}
+Campaign ID: ${campaignId}
+
+🌟 STRATEGIC OVERVIEW
+
+Based on your request: "${prompt.substring(0, 120)}..."
+
+We've developed a comprehensive influencer marketing strategy designed to maximize ROI through authentic creator partnerships and data-driven content.
+
+📱 MULTI-PLATFORM STRATEGY
+
+TIKTOK - VIRAL GROWTH ENGINE:
+• Content Focus: 60-90 second trending videos, challenges, duets
+• Post Frequency: 2-3 times daily during campaign peaks
+• Best Posting Times: 7-10 PM (local time)
+• Hashtag Strategy: 3 trending + 2 branded + 1 niche hashtag
+• Success Targets: 100k+ reach, 10% engagement rate, 5% share rate
+
+INSTAGRAM - BRAND AUTHORITY BUILDING:
+• Content Mix: 40% Reels, 30% Carousels, 20% Stories, 10% Guides
+• Posting Schedule: Daily feed posts + 10-15 Stories
+• Key Features: Reels for reach, Guides for SEO, Stories for connection
+• Engagement Target: 8-12% overall engagement rate
+• Follower Growth: +15-20% during campaign
+
+YOUTUBE - LONG-TERM VALUE CREATION:
+• Content Types: 10-15 minute tutorials, behind-the-scenes, vlogs
+• Publishing Schedule: 2x weekly (Tuesdays & Fridays)
+• SEO Optimization: Keyword-rich titles, detailed descriptions
+• Retention Target: 70%+ retention at 30-second mark
+• Playlist Strategy: Create 3 themed playlists for binge-watching
+
+🎬 30-DAY CONTENT CALENDAR
+
+WEEK 1: AWARENESS & EDUCATION (Days 1-7)
+• Day 1-3: Problem/solution content highlighting pain points
+• Day 4-6: Educational carousels and how-to tutorials
+• Day 7: Behind-the-scenes company culture showcase
+• Daily: 3-5 Stories showing real-time progress
+
+WEEK 2: SOCIAL PROOF & STORYTELLING (Days 8-14)
+• Day 8-10: Customer testimonials and case studies
+• Day 11-13: Founder/team stories and personal journeys
+• Day 14: Live Q&A session addressing common questions
+• Daily: User-generated content reposts
+
+WEEK 3: ENGAGEMENT & COMMUNITY (Days 15-21)
+• Day 15-17: User-generated content campaigns
+• Day 18-20: Interactive polls, quizzes, and challenges
+• Day 21: Instagram/TikTok challenge launch
+• Daily: Community question of the day
+
+WEEK 4: CONVERSION & RETENTION (Days 22-30)
+• Day 22-24: Limited-time offers and flash sales
+• Day 25-27: Email list building and lead magnets
+• Day 28-30: Retargeting campaigns and success showcases
+• Daily: Customer spotlight features
+
+👥 INFLUENCER COLLABORATION STRATEGY
+
+TIER 1: NANO-INFLUENCERS (1k-10k followers)
+• Quantity: 10-15 creators
+• Budget Allocation: $100-$300 per creator
+• Focus: Authentic, niche-specific content
+• Deliverables: 3 static posts + 5 Stories each
+• Timeline: Content creation within 7 days
+
+TIER 2: MICRO-INFLUENCERS (10k-50k followers)
+• Quantity: 5-8 creators
+• Budget Allocation: $500-$1,000 per creator
+• Focus: Detailed reviews, tutorials, unboxings
+• Deliverables: 1 Reel + 2 carousels + 1 IGTV
+• Timeline: Content creation within 14 days
+
+TIER 3: MACRO-INFLUENCERS (50k-250k followers)
+• Quantity: 2-3 creators
+• Budget Allocation: $2,000-$5,000 per creator
+• Focus: Brand partnership, ambassador programs
+• Deliverables: Full campaign integration, dedicated content
+• Timeline: Content creation within 21 days
+
+💰 BUDGET ALLOCATION RECOMMENDATION
+
+Based on typical $15,000-$25,000 budget range:
+
+• Creator Partnerships: 45% ($6,750-$11,250)
+  - Nano influencers: $1,500-$2,250
+  - Micro influencers: $2,500-$4,000
+  - Macro influencers: $4,000-$8,000
+
+• Content Production: 25% ($3,750-$6,250)
+  - Photography/videography: $2,000-$3,500
+  - Graphic design: $1,000-$1,750
+  - Copywriting: $750-$1,000
+
+• Paid Advertising: 20% ($3,000-$5,000)
+  - Social media ads: $1,500-$2,500
+  - Influencer amplification: $1,000-$1,750
+  - Retargeting campaigns: $500-$750
+
+• Analytics & Tools: 7% ($1,050-$1,750)
+  - Scheduling tools: $200-$400
+  - Analytics software: $300-$500
+  - Influencer platforms: $400-$600
+  - Performance tracking: $150-$250
+
+• Contingency Fund: 3% ($450-$750)
+  - For unexpected opportunities or adjustments
+
+📊 SUCCESS METRICS & KPI TRACKING
+
+PRIMARY KPIs (Measured Weekly):
+• Engagement Rate: Target 8-12% across platforms
+• Reach/Impressions: Minimum 250,000 total reach
+• Conversion Rate: 3-5% (website visits → leads)
+• Return on Investment: Minimum 3:1 ROI
+• Brand Mentions: +75% increase during campaign
+
+SECONDARY KPIs (Measured Bi-Weekly):
+• Content Saves/Bookmarks: High save rate indicates valuable content
+• Shares/Reposts: Viral potential indicator
+• Comments Quality: Sentiment analysis of engagement
+• Follower Growth Rate: +15-20% during campaign period
+• Email Signups: 500+ new subscribers minimum
+
+QUANTITATIVE METRICS:
+• Cost Per Engagement: Target < $0.50
+• Cost Per Click: Target < $1.50
+• Cost Per Acquisition: Target < $45
+• Customer Lifetime Value: > 3x acquisition cost
+
+🚀 IMMEDIATE ACTION STEPS (Next 72 Hours)
+
+1. CONTENT PREPARATION:
+   • Create 20 pieces of pillar content (5 per platform)
+   • Design campaign-specific graphics kit (colors, fonts, templates)
+   • Write 30-day social media calendar with specific post copy
+   • Prepare influencer briefing documents and guidelines
+
+2. INFLUENCER OUTREACH:
+   • Identify 50 potential creators using platform analytics
+   • Send personalized pitch emails (batch 10 per day)
+   • Negotiate contracts and deliverables
+   • Schedule content creation dates and deadlines
+
+3. TECHNICAL SETUP:
+   • Install tracking pixels (Facebook, Google, TikTok)
+   • Set up UTM parameters for all campaign links
+   • Create campaign-specific landing pages
+   • Configure analytics dashboard with custom reports
+
+4. LEGAL & COMPLIANCE:
+   • Prepare FTC disclosure templates for all influencers
+   • Review contract templates with legal counsel
+   • Establish rights management for user-generated content
+   • Update privacy policy and terms of service
+
+🔧 RECOMMENDED TOOLS STACK
+
+CONTENT CREATION:
+• Canva Pro ($12.99/month) - Graphic design
+• Adobe Creative Cloud ($52.99/month) - Professional design
+• CapCut (Free) - Video editing
+• Unsplash/Envato Elements - Stock assets
+
+SCHEDULING & MANAGEMENT:
+• Buffer Business ($99/month) - Social scheduling
+• Hootsuite Enterprise ($Custom) - Enterprise management
+• Trello (Free) - Content calendar
+• Notion ($8/month) - Campaign documentation
+
+ANALYTICS & TRACKING:
+• Google Analytics 4 (Free) - Website analytics
+• Sprout Social ($249/month) - Social analytics
+• Bitly (Free) - Link tracking
+• Google Data Studio (Free) - Reporting dashboards
+
+INFLUENCER MANAGEMENT:
+• Upfluence ($Custom) - Creator discovery
+• AspireIQ ($Custom) - Campaign management
+• Creator.co ($99/month) - Outreach automation
+• Tribe Dynamics ($Custom) - Performance analytics
+
+COLLABORATION:
+• Slack (Free) - Team communication
+• Zoom (Free) - Virtual meetings
+• Google Workspace ($6/month) - Document collaboration
+• Loom (Free) - Video explanations
+
+⚠️ RISK MITIGATION STRATEGY
+
+COMMON PITFALLS & SOLUTIONS:
+
+1. INFLUENCER DROPOUT
+   • Risk: Creator fails to deliver content
+   • Solution: Have 3 backup creators identified per tier
+   • Contract: Include penalty clauses for non-delivery
+
+2. CONTENT UNDERPERFORMANCE
+   • Risk: Posts don't get expected engagement
+   • Solution: A/B test 3 content variations for each platform
+   • Budget: Allocate 10% for content optimization
+
+3. BUDGET OVERAGE
+   • Risk: Costs exceed allocated budget
+   • Solution: 10% contingency fund built into budget
+   • Tracking: Weekly budget reviews and adjustments
+
+4. PLATFORM ALGORITHM CHANGES
+   • Risk: Social platforms change ranking algorithms
+   • Solution: Diversify across 3+ platforms
+   • Adaptation: Weekly algorithm monitoring
+
+5. NEGATIVE FEEDBACK
+   • Risk: Campaign receives negative comments
+   • Solution: 24/7 community management plan
+   • Response: Pre-approved response templates
+
+📈 POST-CAMPAIGN OPTIMIZATION
+
+1. PERFORMANCE ANALYSIS (Week 1 Post-Campaign):
+   • Compare actual vs. projected KPIs
+   • Calculate exact ROI per platform and creator
+   • Identify top 3 performing content types
+   • Document lessons learned and best practices
+
+2. SCALING STRATEGY (Week 2 Post-Campaign):
+   • Double down on highest-performing tactics
+   • Eliminate underperforming strategies
+   • Negotiate long-term partnerships with top creators
+   • Expand to 1 new platform based on audience response
+
+3. CONTENT REPURPOSING (Ongoing):
+   • Convert top-performing posts into blog articles
+   • Create detailed case study from campaign results
+   • Develop email nurture sequence from insights
+   • Build content library for future campaigns
+
+🎯 FINAL RECOMMENDATION
+
+The most successful campaigns combine data-driven strategy with authentic storytelling. 
+Start executing within 48 hours for maximum momentum while the planning is fresh.
+
+Remember: Consistency beats perfection. 
+It's better to post good content regularly than perfect content rarely.
+
+Ready to begin? Your first action item is creating the Week 1 content calendar.
+
+Need adjustments or have specific requirements? 
+Our AI can refine this strategy based on your unique brand voice and goals.
+
+Let's build something remarkable together! 🚀`;
+      },
+
+      async generateBrief() {
+        const scopeInput = document.getElementById('projectScope');
+        let scope = scopeInput.value.trim();
+        const output = document.getElementById('aiOutput');
+        const generateBtn = document.getElementById('generateBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        if (!scope) {
+          scope = "We're launching a premium line of sustainable activewear targeting health-conscious millennials. We want to create buzz through authentic influencer partnerships across Instagram, TikTok, and YouTube. Budget: $15,000-$25,000. Timeline: 3 months. Goal: Drive brand awareness and direct sales.";
+          scopeInput.value = scope;
+        }
+
+        // Show loading state
+        output.innerHTML = `
+          <h3>🤖 SAKHIOUS AI is creating your campaign brief...</h3>
+          <div class="smart-loader ai">
+            <div class="ai-thinking">
+              <span>🤖</span>
+              <div class="typing-indicator">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+          <p><em>"${scope.substring(0, 100)}..."</em></p>
+          <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 1rem;">
+            This may take 10-20 seconds. Please don't refresh the page.
+          </p>
+        `;
+        output.classList.add('show');
+        downloadBtn.classList.remove('show');
+        generateBtn.disabled = true;
+        generateBtn.innerHTML = '⏳ Crafting Your Strategy...';
+
+        // Scroll to results
+        output.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        try {
+          let aiResponse;
+          let mode = 'demo';
+
+          if (CONFIG.aiMode === 'real' && this.apiKeyValid && this.geminiModel) {
+            try {
+              mode = 'real';
+              console.log(`🔄 Calling Gemini API: ${this.geminiModel}`);
+              aiResponse = await this.callRealAPI(scope);
+
+              output.innerHTML = `
+                <h3>🤖 SAKHIOUS AI Campaign Brief (Live Gemini AI)</h3>
+                <div style="white-space: pre-wrap; line-height: 1.7; color: #94a3b8; font-family: inherit; padding: 1rem 0; font-size: 0.95rem;">
+                  ${aiResponse}
+                </div>
+                <p style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #334155; color: #64748b; font-size: 0.9em;">
+                  Generated with Google Gemini AI (${this.geminiModel}) • ${new Date().toLocaleDateString('en-GB', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+              })}
+                </p>
+              `;
+              Utils.showNotification('AI-generated campaign brief created successfully!', 'success');
+
+            } catch (apiError) {
+              console.warn('API call failed, using simulation:', apiError);
+
+              if (apiError.message.includes('Rate limit')) {
+                output.innerHTML = `
+                  <h3>⏳ Rate Limit Reached</h3>
+                  <p style="color: #f59e0b; margin-bottom: 1rem;">
+                    <em>Google's API is temporarily limiting requests. Using enhanced simulation instead.</em>
+                  </p>
+                  <div style="background: rgba(245, 158, 11, 0.1); padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                    <p style="color: #f59e0b; margin: 0; font-size: 0.9rem;">
+                      💡 <strong>Note:</strong> Free API keys have rate limits. For unlimited access, consider upgrading to a paid plan.
+                    </p>
+                  </div>
+                `;
+                Utils.showNotification('Using enhanced simulation (rate limit reached)', 'warning');
+
+                // Continue with simulation
+                aiResponse = await this.generateEnhancedSimulation(scope);
+                mode = 'simulation_rate_limit';
+              } else {
+                // Other API errors
+                aiResponse = await this.generateEnhancedSimulation(scope);
+                mode = 'simulation_api_error';
+
+                output.innerHTML = `
+                  <h3>🤖 SAKHIOUS AI Campaign Brief (Enhanced Simulation)</h3>
+                  <p style="color: #fbbf24; margin-bottom: 1rem;">
+                    <em>⚠️ Using enhanced simulation: ${apiError.message}</em>
+                  </p>
+                  <div style="white-space: pre-wrap; line-height: 1.7; color: #94a3b8; font-family: inherit; padding: 1rem 0; font-size: 0.95rem;">
+                    ${aiResponse}
+                  </div>
+                `;
+                Utils.showNotification('Using enhanced simulation (API unavailable)', 'warning');
+              }
+            }
+          } else {
+            // Demo mode or API not configured
+            mode = 'demo';
+            aiResponse = await this.generateEnhancedSimulation(scope);
+
+            output.innerHTML = `
+              <h3>🤖 SAKHIOUS AI Campaign Brief (Enhanced Simulation)</h3>
+              <div style="white-space: pre-wrap; line-height: 1.7; color: #94a3b8; font-family: inherit; padding: 1rem 0; font-size: 0.95rem;">
+                ${aiResponse}
+              </div>
+              <p style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #334155; color: #64748b; font-size: 0.9em;">
+                Generated with Enhanced Simulation • ${new Date().toLocaleDateString('en-GB')}
+              </p>
+            `;
+            Utils.showNotification('Campaign brief generated with enhanced simulation', 'info');
+          }
+
+          // Show download button
+          downloadBtn.classList.add('show');
+
+          // Auto-save the brief
+          if (CONFIG.autoSave) {
+            SessionManager.saveState('campaign_brief', {
+              content: aiResponse,
+              scope: scope,
+              date: new Date().toISOString(),
+              mode: mode,
+              model: this.geminiModel || 'simulation'
+            });
+
+            console.log('💾 Campaign brief auto-saved to browser storage');
+          }
+
+        } catch (error) {
+          console.error('Unexpected generation error:', error);
+
+          output.innerHTML = `
+            <h3>⚠️ Unexpected Error</h3>
+            <p style="color: #ef4444;">Something went wrong. Please try again.</p>
+            <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 0.5rem;">
+              Error: ${error.message}
+            </p>
+            <button class="ai-btn" onclick="AIAssistant.generateBrief()" style="margin-top: 1rem; background: #ef4444;">
+              🔄 Retry Generation
+            </button>
+          `;
+
+          Utils.showNotification('Failed to generate brief. Please try again.', 'error');
+        } finally {
+          generateBtn.disabled = false;
+          generateBtn.innerHTML = '🤖 Generate New Campaign Brief';
+        }
+      },
+
+      async downloadAsPDF() {
+        const output = document.getElementById('aiOutput');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        if (!output.innerHTML.includes('Campaign Brief')) {
+          Utils.showNotification('Please generate a campaign brief first!', 'warning');
+          return;
+        }
+
+        // Show loading state
+        const originalText = downloadBtn.innerHTML;
+        downloadBtn.innerHTML = '⏳ Creating Professional PDF...';
+        downloadBtn.disabled = true;
+
+        try {
+          const doc = new jsPDF({
+            orientation: 'portrait',
+            unit: 'mm',
+            format: 'a4',
+            compress: true
+          });
+
+          // ==================== COVER PAGE ====================
+          doc.addPage();
+
+          // Professional background
+          doc.setFillColor(13, 148, 136);
+          doc.rect(0, 0, 210, 297, 'F');
+
+          // Logo/Title
+          doc.setTextColor(255, 255, 255);
+          doc.setFontSize(36);
+          doc.setFont("helvetica", "bold");
+          doc.text("SAKHIOUS", 105, 80, { align: 'center' });
+
+          doc.setFontSize(18);
+          doc.setFont("helvetica", "normal");
+          doc.text("AI-Powered Marketing Strategy", 105, 100, { align: 'center' });
+
+          // Main Title
+          doc.setFontSize(28);
+          doc.setFont("helvetica", "bold");
+          doc.text("CAMPAIGN BRIEF", 105, 140, { align: 'center' });
+
+          // Divider line
+          doc.setDrawColor(255, 255, 255);
+          doc.setLineWidth(0.5);
+          doc.line(60, 150, 150, 150);
+
+          // Generated info
+          const now = new Date();
+          doc.setFontSize(12);
+          doc.setFont("helvetica", "italic");
+          doc.text(`Generated: ${now.toLocaleDateString('en-US', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+          })}`, 105, 165, { align: 'center' });
+
+          doc.text(`${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`, 105, 175, { align: 'center' });
+
+          // Confidential stamp
+          doc.setFontSize(10);
+          doc.setFont("helvetica", "bold");
+          doc.setTextColor(255, 255, 255, 0.7);
+          doc.text("CONFIDENTIAL - INTERNAL USE ONLY", 105, 280, { align: 'center' });
+
+          // ==================== CONTENT PAGE ====================
+          doc.addPage();
+
+          // Page header
+          doc.setFillColor(245, 245, 245);
+          doc.rect(0, 0, 210, 15, 'F');
+          doc.setFontSize(9);
+          doc.setTextColor(100, 100, 100);
+          doc.setFont("helvetica", "normal");
+          doc.text("SAKHIOUS AI Campaign Brief", 15, 10);
+          doc.text("Page 2", 195, 10, { align: 'right' });
+          doc.setDrawColor(13, 148, 136);
+          doc.setLineWidth(0.5);
+          doc.line(15, 16, 195, 16);
+
+          // Main title
+          doc.setFontSize(20);
+          doc.setFont("helvetica", "bold");
+          doc.setTextColor(13, 148, 136);
+          doc.text("Campaign Strategy Document", 15, 35);
+
+          doc.setDrawColor(200, 200, 200);
+          doc.setLineWidth(0.3);
+          doc.line(15, 40, 60, 40);
+
+          // Get and clean the text
+          let text = output.innerText || output.textContent;
+          text = Utils.formatTextForPDF(text);
+
+          // Split into lines and add with formatting
+          doc.setFontSize(11);
+          doc.setFont("helvetica", "normal");
+          doc.setTextColor(40, 40, 40);
+
+          const lines = doc.splitTextToSize(text, 180);
+          let yPos = 50;
+
+          for (let i = 0; i < lines.length; i++) {
+            // Check for page break
+            if (yPos > 270) {
+              doc.addPage();
+
+              // Add header to new page
+              doc.setFillColor(245, 245, 245);
+              doc.rect(0, 0, 210, 15, 'F');
+              doc.setFontSize(9);
+              doc.setTextColor(100, 100, 100);
+              doc.setFont("helvetica", "normal");
+              doc.text("SAKHIOUS AI Campaign Brief", 15, 10);
+              doc.text(`Page ${Math.floor(i / 80) + 2}`, 195, 10, { align: 'right' });
+              doc.setDrawColor(13, 148, 136);
+              doc.setLineWidth(0.5);
+              doc.line(15, 16, 195, 16);
+
+              yPos = 30;
+            }
+
+            const line = lines[i];
+
+            // Simple formatting detection
+            if (line.includes('🎯') || line.includes('🌟') || line.includes('📱') ||
+              line.includes('🎬') || line.includes('👥') || line.includes('💰') ||
+              line.includes('📊') || line.includes('🚀') || line.includes('🔧') ||
+              line.includes('⚠️') || line.includes('📈')) {
+
+              // Section header
+              doc.setFontSize(13);
+              doc.setFont("helvetica", "bold");
+              doc.setTextColor(13, 148, 136);
+              doc.text(line.replace(/[🎯🌟📱🎬👥💰📊🚀🔧⚠️📈]/g, '').trim(), 15, yPos);
+              yPos += 8;
+              doc.setFontSize(11);
+              doc.setFont("helvetica", "normal");
+              doc.setTextColor(40, 40, 40);
+
+            } else if (line.trim().startsWith('•') || line.trim().startsWith('-')) {
+              // Bullet point
+              doc.text('• ' + line.substring(1).trim(), 20, yPos);
+              yPos += 6;
+
+            } else if (/^\d+\./.test(line.trim())) {
+              // Numbered list
+              doc.text(line.trim(), 20, yPos);
+              yPos += 6;
+
+            } else if (line.trim().toUpperCase() === line.trim() && line.trim().length > 3) {
+              // Sub-header (all caps)
+              doc.setFont("helvetica", "bold");
+              doc.text(line.trim(), 15, yPos);
+              yPos += 7;
+              doc.setFont("helvetica", "normal");
+
+            } else {
+              // Regular text
+              doc.text(line, 15, yPos);
+              yPos += 6;
+            }
+
+            // Add small gap between paragraphs
+            if (line.trim() === '' && i > 0 && i < lines.length - 1) {
+              yPos += 2;
+            }
+          }
+
+          // ==================== FOOTER ON ALL PAGES ====================
+          const totalPages = doc.getNumberOfPages();
+          for (let i = 1; i <= totalPages; i++) {
+            doc.setPage(i);
+            doc.setFontSize(8);
+            doc.setTextColor(150, 150, 150);
+            doc.setFont("helvetica", "italic");
+            doc.text(`SAKHIOUS Proprietary Document • Page ${i} of ${totalPages} • ${now.toLocaleDateString()}`, 105, 290, { align: 'center' });
+          }
+
+          // Save the PDF
+          const timestamp = now.toISOString().slice(0, 10).replace(/-/g, '');
+          const filename = `SAKHIOUS_Campaign_Brief_${timestamp}.pdf`;
+
+          doc.save(filename);
+
+          Utils.showNotification('✅ Professional PDF downloaded successfully!', 'success');
+          downloadBtn.innerHTML = '✅ Downloaded!';
+
+          setTimeout(() => {
+            downloadBtn.innerHTML = '📥 Download Professional PDF';
+            downloadBtn.disabled = false;
+          }, 2000);
+
+        } catch (error) {
+          console.error('PDF generation error:', error);
+          Utils.showNotification('Failed to generate PDF. Please try again.', 'error');
+          downloadBtn.innerHTML = '❌ Error - Try Again';
+
+          setTimeout(() => {
+            downloadBtn.innerHTML = '📥 Download PDF';
+            downloadBtn.disabled = false;
+          }, 2000);
+        }
+      }
+    };
+
+    // ============================================
+    // MODULE: UI MANAGER
+    // ============================================
+    const UIManager = {
+      init() {
+        this.initSmoothScroll();
+        this.initScrollSpy();
+        this.init3DEffects();
+        this.initLazyLoading();
+        this.updateCurrentYear();
+        this.initErrorHandling();
+        this.initNavScrollEffect();
+      },
+
+      initSmoothScroll() {
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+              target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+              });
+              // Update active nav link
+              document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+              });
+              this.classList.add('active');
+            }
+          });
+        });
+      },
+
+      initNavScrollEffect() {
+        const nav = document.querySelector('nav');
+        const scrollThreshold = 100; // How many pixels to scroll before morphing
+
+        const handleScroll = () => {
+          if (window.scrollY > scrollThreshold) {
+            nav.classList.add('scrolled');
+          } else {
+            nav.classList.remove('scrolled');
+          }
+        };
+
+        // Initial check
+        handleScroll();
+
+        // Listen to scroll events with debounce for performance
+        window.addEventListener('scroll', Utils.debounce(handleScroll, 10));
+      },
+
+      initScrollSpy() {
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        const observerOptions = {
+          root: null,
+          rootMargin: '0px',
+          threshold: 0.3
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${id}`) {
+                  link.classList.add('active');
+                }
+              });
+            }
+          });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+      },
+
+      init3DEffects() {
+        if (!CONFIG.enable3DEffects) return;
+
+        class Tilt3D {
+          constructor(element) {
+            this.element = element;
+            this.width = element.offsetWidth;
+            this.height = element.offsetHeight;
+            this.settings = {
+              max: 10,
+              perspective: 1000,
+              scale: 1.03,
+              speed: 400
+            };
+            this.init();
+          }
+
+          init() {
+            this.element.addEventListener('mousemove', Utils.debounce(this.handleMouseMove.bind(this), 10));
+            this.element.addEventListener('mouseleave', this.handleMouseLeave.bind(this));
+            this.element.addEventListener('mouseenter', this.handleMouseEnter.bind(this));
+          }
+
+          handleMouseMove(e) {
+            if (window.innerWidth < 768) return;
+            const rect = this.element.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const xPercentage = x / this.width;
+            const yPercentage = y / this.height;
+            const xRotation = (this.settings.max / 2 - (xPercentage * this.settings.max)).toFixed(2);
+            const yRotation = (yPercentage * this.settings.max - this.settings.max / 2).toFixed(2);
+            this.element.style.transform = `
+              perspective(${this.settings.perspective}px)
+              rotateX(${yRotation}deg)
+              rotateY(${xRotation}deg)
+              scale3d(${this.settings.scale}, ${this.settings.scale}, ${this.settings.scale})
+            `;
+          }
+
+          handleMouseLeave() {
+            this.element.style.transform = `
+              perspective(${this.settings.perspective}px)
+              rotateX(0)
+              rotateY(0)
+              scale3d(1, 1, 1)
+            `;
+          }
+
+          handleMouseEnter() {
+            this.element.style.transition = `transform ${this.settings.speed}ms cubic-bezier(0.03, 0.98, 0.52, 0.99)`;
+          }
+        }
+
+        document.querySelectorAll('[data-tilt]').forEach(element => {
+          new Tilt3D(element);
+        });
+      },
+
+      initLazyLoading() {
+        const imageObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const img = entry.target;
+              if (img.dataset.src) {
+                img.src = img.dataset.src;
+                img.classList.add('loaded');
+              }
+              imageObserver.unobserve(img);
+            }
+          });
+        }, { rootMargin: '50px' });
+
+        document.querySelectorAll('img[data-src]').forEach(img => {
+          imageObserver.observe(img);
+        });
+      },
+
+      scrollToSection(selector) {
+        const target = document.querySelector(selector);
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      },
+
+      updateCurrentYear() {
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+      },
+
+      showComingSoon() {
+        Utils.showNotification('This feature is coming soon!', 'info');
+      },
+
+      initErrorHandling() {
+        window.addEventListener('error', (event) => {
+          console.error('Global error:', event.error);
+          Utils.showNotification('Something went wrong. Please refresh the page.', 'error');
+        });
+
+        window.addEventListener('unhandledrejection', (event) => {
+          console.error('Promise rejection:', event.reason);
+          Utils.showNotification('An operation failed. Please try again.', 'error');
+        });
+      }
+    };
+
+    // ============================================
+    // MODULE: SESSION MANAGER
+    // ============================================
+    const SessionManager = {
+      saveState(key, data) {
+        try {
+          const state = {
+            data,
+            timestamp: Date.now(),
+            version: '1.0'
+          };
+          localStorage.setItem(`sakhious_${key}`, JSON.stringify(state));
+          this.showAutoSaveIndicator();
+        } catch (e) {
+          console.warn('LocalStorage error:', e);
+        }
+      },
+
+      loadState(key) {
+        try {
+          const stored = localStorage.getItem(`sakhious_${key}`);
+          if (!stored) return null;
+          const state = JSON.parse(stored);
+          if (Date.now() - state.timestamp < 86400000) {
+            return state.data;
+          }
+        } catch (e) {
+          return null;
+        }
+        return null;
+      },
+
+      showAutoSaveIndicator() {
+        if (!CONFIG.autoSave) return;
+        const indicator = document.createElement('div');
+        indicator.className = 'save-indicator';
+        indicator.innerHTML = '💾 Auto-saved';
+        indicator.style.cssText = `
+          position: fixed;
+          bottom: 20px;
+          right: 20px;
+          background: var(--primary-color);
+          color: white;
+          padding: 8px 16px;
+          border-radius: 20px;
+          font-size: 14px;
+          z-index: 1000;
+          animation: slideInUp 0.3s ease;
+          box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+        `;
+        document.body.appendChild(indicator);
+        setTimeout(() => indicator.remove(), 2000);
+      }
+    };
+
+    // ============================================
+    // MODULE: FORM MANAGER
+    // ============================================
+    const FormManager = {
+      handleSubscribe(e) {
+        e.preventDefault();
+        const email = e.target.querySelector('input').value;
+        const btn = e.target.querySelector('.btn');
+        const originalText = btn.textContent;
+        btn.textContent = 'Subscribing...';
+        btn.disabled = true;
+        setTimeout(() => {
+          Utils.showNotification('🎉 Thank you for subscribing! Updates coming soon.', 'success');
+          btn.textContent = originalText;
+          btn.disabled = false;
+          e.target.reset();
+        }, 1500);
+      },
+
+      handleContactSubmit(e) {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        const data = Object.fromEntries(formData);
+        const submitBtn = e.target.querySelector('.submit-btn');
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = 'Sending...';
+        submitBtn.disabled = true;
+        setTimeout(() => {
+          Utils.showNotification(`✅ Thank you ${data.firstName}! We'll contact you soon.`, 'success');
+          submitBtn.textContent = originalText;
+          submitBtn.disabled = false;
+          e.target.reset();
+          SessionManager.saveState('contact_form', {
+            ...data,
+            submittedAt: new Date().toISOString()
+          });
+        }, 2000);
+      }
+    };
+
+    // ============================================
+    // MODULE: CONNECTIVITY MANAGER
+    // ============================================
+    const ConnectivityManager = {
+      init() {
+        window.addEventListener('online', this.handleOnline.bind(this));
+        window.addEventListener('offline', this.handleOffline.bind(this));
+        if (!navigator.onLine) this.handleOffline();
+      },
+
+      handleOffline() {
+        const notification = document.createElement('div');
+        notification.className = 'offline-notification';
+        notification.innerHTML = `
+          <div class="offline-content">
+            <span>🔌 You're offline</span>
+            <p>Some features may be limited. Last saved content is available.</p>
+          </div>
+        `;
+        document.body.appendChild(notification);
+      },
+
+      handleOnline() {
+        const notification = document.querySelector('.offline-notification');
+        if (notification) {
+          notification.style.animation = 'slideOutRight 0.3s ease';
+          setTimeout(() => notification.remove(), 300);
+        }
+        Utils.showNotification('Back online! All features restored.', 'success');
+      }
+    };
+
+    // ============================================
+    // INITIALIZATION
+    // ============================================
+    document.addEventListener('DOMContentLoaded', async () => {
+      CookieManager.init();
+      UIManager.init();
+      ConnectivityManager.init();
+
+      // Check for saved campaign brief
+      const savedBrief = SessionManager.loadState('campaign_brief');
+      if (savedBrief) {
+        console.log('📁 Saved campaign brief found in browser storage');
+      }
+
+      // Logo animations
+      const logo = document.querySelector('.logo');
+      logo.addEventListener('mouseenter', () => {
+        logo.style.transform = 'scale(1.05)';
+      });
+      logo.addEventListener('mouseleave', () => {
+        logo.style.transform = 'scale(1)';
+      });
+
+      // API Setup and Testing (with delay)
+      setTimeout(async () => {
+        if (CONFIG.aiMode === 'real') {
+          console.log('🔧 Initializing AI Assistant...');
+
+          // Test API key and setup
+          const apiReady = await AIAssistant.testAndSetupAPI();
+
+          if (apiReady) {
+            console.log(`✅ API ready! Using model: ${AIAssistant.geminiModel}`);
+            Utils.showNotification(`AI Assistant ready with ${AIAssistant.geminiModel}`, 'success');
+
+            console.log('📊 API Status:');
+            console.log(`   • Key valid: ${AIAssistant.apiKeyValid}`);
+            console.log(`   • Model: ${AIAssistant.geminiModel}`);
+            console.log(`   • Mode: ${CONFIG.aiMode}`);
+
+          } else {
+            console.warn('⚠️ API not ready, using enhanced simulation mode');
+            Utils.showNotification('Using enhanced simulation mode', 'info');
+          }
+        } else {
+          console.log('🎭 Running in demo mode (simulation only)');
+          Utils.showNotification('Running in enhanced simulation mode', 'info');
+        }
+      }, 2000);
+    });
+
+    // Global helper function
+    function scrollToContact() {
+      UIManager.scrollToSection('#contact');
+    }
+  </script>
+</body>
+
+</html>
